@@ -3,162 +3,463 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>데일리 뉴스 다이제스트 구독 신청</title>
+<title>데일리 브리프 — 매일 아침 7시 30분</title>
+<meta name="description" content="국내·해외 증시, 코인 뉴스를 매일 아침 7시 30분 AI가 읽고 요약해서 보내드립니다.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" />
+
 <style>
   :root {
-    --bg: #f7f7f8;
-    --card-bg: #ffffff;
-    --text: #1a1a1a;
-    --muted: #666666;
-    --accent: #2563eb;
-    --border: #e2e2e5;
+    --ink: #10151c;
+    --ink-soft: #4b5563;
+    --paper: #eef0f1;
+    --paper-raised: #ffffff;
+    --amber: #c97a2b;
+    --amber-strong: #a8601c;
+    --market-green: #3f8f6b;
+    --line: rgba(16, 21, 28, 0.14);
+    --line-strong: rgba(16, 21, 28, 0.28);
+    --shadow: 0 1px 2px rgba(16,21,28,0.04), 0 8px 24px rgba(16,21,28,0.06);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #121212;
-      --card-bg: #1e1e1e;
-      --text: #f0f0f0;
-      --muted: #a0a0a0;
-      --accent: #60a5fa;
-      --border: #333333;
+      --ink: #eef0f1;
+      --ink-soft: #a3adba;
+      --paper: #10151c;
+      --paper-raised: #171e28;
+      --amber: #e8a854;
+      --amber-strong: #f4c583;
+      --market-green: #5cb98c;
+      --line: rgba(232, 168, 84, 0.18);
+      --line-strong: rgba(232, 168, 84, 0.34);
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 28px rgba(0,0,0,0.35);
     }
   }
+
   * { box-sizing: border-box; }
+  html { text-size-adjust: 100%; }
+
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  a { color: inherit; }
+
+  /* ---------- masthead ---------- */
+  header.masthead {
+    border-bottom: 1px solid var(--line);
+    padding: 28px 24px 20px;
+  }
+  .masthead-inner {
+    max-width: 1040px;
+    margin: 0 auto;
     display: flex;
-    justify-content: center;
-    padding: 40px 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 20px;
   }
-  .card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px;
-    max-width: 480px;
-    width: 100%;
+  .wordmark {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.5px;
+    color: var(--ink);
   }
-  h1 {
-    font-size: 22px;
-    margin: 0 0 8px;
+  .wordmark span { color: var(--amber); }
+  .masthead-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
   }
-  p.sub {
-    color: var(--muted);
-    font-size: 14px;
-    margin: 0 0 28px;
-    line-height: 1.5;
+
+  /* ---------- ticker ---------- */
+  .ticker-wrap {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-raised);
+    overflow: hidden;
+    white-space: nowrap;
   }
-  label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin: 20px 0 6px;
+  .ticker-track {
+    display: inline-flex;
+    animation: scroll-left 32s linear infinite;
+    padding: 10px 0;
   }
-  input[type=text], input[type=email] {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 15px;
-  }
-  .hint {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 4px;
-    line-height: 1.4;
-  }
-  .checkbox-group, .radio-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .checkbox-row, .radio-row {
-    display: flex;
+  .ticker-track span.item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    padding: 0 28px;
+    color: var(--ink-soft);
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 14px;
+    white-space: nowrap;
   }
-  button {
-    width: 100%;
-    margin-top: 28px;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    background: var(--accent);
-    color: white;
-    font-size: 15px;
+  .ticker-track span.item b { color: var(--ink); font-weight: 600; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .dot.open { background: var(--market-green); }
+  .dot.amber { background: var(--amber); }
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+  }
+
+  /* ---------- layout ---------- */
+  main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 64px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; gap: 48px; padding: 40px 20px 64px; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0 0 18px;
+  }
+  h1.hero-headline {
+    font-family: 'Black Han Sans', sans-serif;
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.28;
+    letter-spacing: 0.2px;
+    margin: 0 0 24px;
+    text-wrap: balance;
+  }
+  h1.hero-headline .accent { color: var(--amber); }
+
+  p.hero-sub {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0 0 36px;
+  }
+
+  .beat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .beat-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    gap: 16px;
+  }
+  .beat-name { font-size: 15px; font-weight: 600; }
+  .beat-desc { font-size: 13px; color: var(--ink-soft); font-family: 'IBM Plex Mono', monospace; }
+
+  /* ---------- ticket card ---------- */
+  .ticket {
+    background: var(--paper-raised);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .ticket::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 132px;
+    width: 0;
+    border-left: 1px dashed var(--line-strong);
+  }
+  @media (max-width: 480px) {
+    .ticket::before { display: none; }
+  }
+  .ticket-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .ticket-serial {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  .ticket-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    padding: 3px 8px;
+  }
+
+  form { padding: 26px 24px 28px; }
+
+  .field { margin-bottom: 22px; }
+  .field label.field-label {
+    display: block;
+    font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+  .field input[type=text], .field input[type=email] {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+  }
+  .field input:focus {
+    outline: 2px solid var(--amber);
+    outline-offset: 1px;
+  }
+  .field-hint {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .field-hint a { color: var(--amber); text-decoration: underline; }
+
+  .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    position: relative;
+  }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    font-size: 13px;
     cursor: pointer;
+    user-select: none;
+    color: var(--ink-soft);
   }
-  button:disabled {
-    opacity: 0.6;
-    cursor: default;
+  .chip input:checked + label {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #17120a;
+    font-weight: 600;
   }
+  .chip input:focus-visible + label {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+
+  button.submit {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    border: none;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  button.submit:hover { background: var(--amber-strong); color: #17120a; }
+  button.submit:disabled { opacity: 0.6; cursor: default; }
+
   #successMsg {
     display: none;
-    text-align: center;
-    padding: 20px 0;
+    padding: 48px 24px;
+    text-align: left;
   }
-  #successMsg h2 { margin: 0 0 8px; }
-  #successMsg p { color: var(--muted); font-size: 14px; }
+  #successMsg .stamp {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--market-green);
+    border: 1px solid var(--market-green);
+    padding: 4px 10px;
+    margin-bottom: 16px;
+  }
+  #successMsg h2 {
+    font-family: 'Black Han Sans', sans-serif;
+    font-weight: 400;
+    font-size: 24px;
+    margin: 0 0 10px;
+  }
+  #successMsg p { color: var(--ink-soft); font-size: 14px; line-height: 1.7; margin: 0; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px;
+  }
+  footer .footer-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-family: 'IBM Plex Mono', monospace;
+  }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div id="formWrap">
-      <h1>데일리 뉴스 다이제스트</h1>
-      <p class="sub">국내·해외 경제, 코인 뉴스를 매일 아침 핵심만 요약해서 보내드려요. 원하는 주제만 골라서 받아보세요.</p>
 
-      <form id="signupForm" method="POST" action="https://script.google.com/macros/s/AKfycbwQdYgr3FFDFhtPrigCKoQWJdaVMnzIdTG5wNBme8BbI0VVy1IT804FQ2URFrAFhYfY/exec" target="hidden_iframe">
-        <label for="name">이름</label>
-        <input type="text" id="name" name="name" required>
-
-        <label for="email">이메일</label>
-        <input type="email" id="email" name="email" required>
-
-        <label for="telegram">텔레그램 사용자명 (선택)</label>
-        <input type="text" id="telegram" name="telegram" placeholder="@username">
-        <div class="hint">텔레그램으로 받으시려면 먼저 <a href="https://t.me/coin_econ_news_bot" target="_blank">@coin_econ_news_bot</a>과 대화를 시작(/start)해주셔야 해요.</div>
-
-        <label>관심 카테고리</label>
-        <div class="checkbox-group">
-          <div class="checkbox-row"><input type="checkbox" id="cat1" name="categories" value="국내경제" checked><label for="cat1" style="margin:0;font-weight:400;">국내 경제</label></div>
-          <div class="checkbox-row"><input type="checkbox" id="cat2" name="categories" value="해외경제" checked><label for="cat2" style="margin:0;font-weight:400;">해외 경제</label></div>
-          <div class="checkbox-row"><input type="checkbox" id="cat3" name="categories" value="코인" checked><label for="cat3" style="margin:0;font-weight:400;">코인 / 암호화폐</label></div>
-        </div>
-
-        <label>받고 싶은 채널</label>
-        <div class="checkbox-group">
-          <div class="checkbox-row"><input type="checkbox" id="ch1" name="channels" value="email" checked><label for="ch1" style="margin:0;font-weight:400;">이메일</label></div>
-          <div class="checkbox-row"><input type="checkbox" id="ch2" name="channels" value="telegram"><label for="ch2" style="margin:0;font-weight:400;">텔레그램</label></div>
-        </div>
-
-        <button type="submit" id="submitBtn">구독 신청하기</button>
-      </form>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="wordmark">데일리<span>브리프</span></div>
+      <div class="masthead-date mono" id="todayLabel"></div>
     </div>
+  </header>
 
-    <div id="successMsg">
-      <h2>신청 완료!</h2>
-      <p>내일 아침부터 다이제스트를 받아보실 수 있어요.</p>
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="item"><span class="dot open"></span>국내증시 <b>서울 09:00</b> 개장</span>
+      <span class="item"><span class="dot open"></span>해외증시 <b>뉴욕 22:30</b> 개장 (한국시간)</span>
+      <span class="item"><span class="dot amber"></span>코인 <b>24시간</b> 거래중</span>
+      <span class="item"><span class="dot amber"></span>매일 <b>07:30</b> 발송</span>
+      <span class="item"><span class="dot open"></span>국내증시 <b>서울 09:00</b> 개장</span>
+      <span class="item"><span class="dot open"></span>해외증시 <b>뉴욕 22:30</b> 개장 (한국시간)</span>
+      <span class="item"><span class="dot amber"></span>코인 <b>24시간</b> 거래중</span>
+      <span class="item"><span class="dot amber"></span>매일 <b>07:30</b> 발송</span>
     </div>
   </div>
 
-  <iframe name="hidden_iframe" style="display:none;"></iframe>
+  <main>
+    <section class="hero">
+      <p class="hero-eyebrow">No. 001 — 구독 신청</p>
+      <h1 class="hero-headline">매일 아침 7시 30분,<br>읽어야 할 뉴스만 <span class="accent">골라서.</span></h1>
+      <p class="hero-sub">국내·해외 증시와 코인 뉴스를 AI가 직접 읽고 핵심만 정리합니다. 창을 여러 개 켜둘 필요 없이, 커피 한 잔 마실 시간이면 오늘 알아야 할 걸 다 압니다.</p>
+
+      <div class="beat-list">
+        <div class="beat-row">
+          <span class="beat-name">국내 경제</span>
+          <span class="beat-desc">연합뉴스 · 한국경제</span>
+        </div>
+        <div class="beat-row">
+          <span class="beat-name">해외 경제</span>
+          <span class="beat-desc">CNBC · Investing.com</span>
+        </div>
+        <div class="beat-row">
+          <span class="beat-name">코인 / 암호화폐</span>
+          <span class="beat-desc">CoinDesk · Cointelegraph · TokenPost</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="ticket">
+        <div id="formWrap">
+          <div class="ticket-head">
+            <span class="ticket-serial">SUBSCRIBER No. —</span>
+            <span class="ticket-badge">FREE</span>
+          </div>
+
+          <form id="signupForm" method="POST" action="https://script.google.com/macros/s/AKfycbwQdYgr3FFDFhtPrigCKoQWJdaVMnzIdTG5wNBme8BbI0VVy1IT804FQ2URFrAFhYfY/exec" target="hidden_iframe">
+
+            <div class="field">
+              <label class="field-label" for="name">이름</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="email">이메일</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="telegram">텔레그램 사용자명 (선택)</label>
+              <input type="text" id="telegram" name="telegram" placeholder="@username">
+              <div class="field-hint">텔레그램으로 받으시려면 먼저 <a href="https://t.me/coin_econ_news_bot" target="_blank" rel="noopener">@coin_econ_news_bot</a>에게 말을 걸어(/start) 두셔야 해요.</div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">받아볼 소식</label>
+              <div class="chip-group">
+                <div class="chip">
+                  <input type="checkbox" id="cat1" name="categories" value="국내경제" checked>
+                  <label for="cat1">국내 경제</label>
+                </div>
+                <div class="chip">
+                  <input type="checkbox" id="cat2" name="categories" value="해외경제" checked>
+                  <label for="cat2">해외 경제</label>
+                </div>
+                <div class="chip">
+                  <input type="checkbox" id="cat3" name="categories" value="코인" checked>
+                  <label for="cat3">코인 / 암호화폐</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">받는 방법</label>
+              <div class="chip-group">
+                <div class="chip">
+                  <input type="checkbox" id="ch1" name="channels" value="email" checked>
+                  <label for="ch1">이메일</label>
+                </div>
+                <div class="chip">
+                  <input type="checkbox" id="ch2" name="channels" value="telegram">
+                  <label for="ch2">텔레그램</label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="submit" id="submitBtn">구독 신청하기 →</button>
+          </form>
+        </div>
+
+        <div id="successMsg">
+          <span class="stamp">✓ 접수 완료</span>
+          <h2>내일 아침, 첫 브리프가 갑니다</h2>
+          <p>매일 07:30에 선택하신 소식만 정리해서 보내드려요. 이메일함(또는 스팸함)을 확인해보세요.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">DAILY BRIEF · 매일 아침 07:30 발송 · 언제든 구독 해지 가능</div>
+  </footer>
+
+  <iframe name="hidden_iframe" style="display:none;" title="submit target"></iframe>
 
   <script>
+    document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' });
+
     document.getElementById('signupForm').addEventListener('submit', function() {
       var btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = '전송 중...';
+      btn.textContent = '접수 중...';
       setTimeout(function() {
         document.getElementById('formWrap').style.display = 'none';
         document.getElementById('successMsg').style.display = 'block';
-      }, 1200);
+      }, 1000);
     });
   </script>
 </body>
