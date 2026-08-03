@@ -186,22 +186,12 @@
     box-shadow: var(--shadow);
     position: relative;
   }
-  .ticket::before {
-    content: "";
-    position: absolute;
-    top: 0; bottom: 0; left: 132px;
-    width: 0;
-    border-left: 1px dashed var(--line-strong);
-  }
-  @media (max-width: 480px) {
-    .ticket::before { display: none; }
-  }
   .ticket-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 18px 24px;
-    border-bottom: 1px dashed var(--line-strong);
+    border-bottom: 1px solid var(--line);
   }
   .ticket-serial {
     font-family: 'IBM Plex Mono', monospace;
@@ -249,7 +239,7 @@
   }
   .field-hint a { color: var(--amber); text-decoration: underline; }
 
-  .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 10px; }
   .chip {
     position: relative;
   }
@@ -257,19 +247,41 @@
   .chip label {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
+    gap: 9px;
+    padding: 9px 14px 9px 10px;
     border: 1px solid var(--line-strong);
-    font-size: 13px;
+    font-size: 13.5px;
     cursor: pointer;
     user-select: none;
     color: var(--ink-soft);
+    transition: border-color 0.12s ease, color 0.12s ease;
+  }
+  .chip label::before {
+    content: "";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 3px;
+    background: var(--paper);
+    color: #17120a;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    transition: background 0.12s ease, border-color 0.12s ease;
   }
   .chip input:checked + label {
+    border-color: var(--amber);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .chip input:checked + label::before {
+    content: "✓";
     background: var(--amber);
     border-color: var(--amber);
-    color: #17120a;
-    font-weight: 600;
   }
   .chip input:focus-visible + label {
     outline: 2px solid var(--amber);
